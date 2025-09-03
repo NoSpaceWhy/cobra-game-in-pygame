@@ -1,5 +1,6 @@
 import pygame
 import menu
+import game
 pygame.init()
 
 # Set up display
@@ -10,7 +11,8 @@ pygame.display.set_caption("Cobra game")
 
 clock = pygame.time.Clock()
 
-
+# menu loop
+is_menu = True
 
 while True:
     for event in pygame.event.get():
@@ -19,9 +21,12 @@ while True:
             exit()
     screen.fill((0, 0, 0))
     
-    menu.menu_start(screen)
-    if menu.menu_start(screen) is True:
-        print("game is running")
-        
+    if is_menu:
+        menu_result = menu.menu_start(screen)
+        if menu_result:
+            is_menu = False
+    else:
+        game.game_start(screen)
+    
     pygame.display.flip()
     clock.tick(60)

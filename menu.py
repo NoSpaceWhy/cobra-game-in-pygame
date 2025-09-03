@@ -11,5 +11,5 @@ def menu_start(screen):
     start_text(screen, 80, "Cobra Game", 200,100)
     start_text(screen, 75, "Press SPACE to start", 100,200)
     if pygame.key.get_pressed()[pygame.K_SPACE]:
-        print("Game Started")
+        print("Game Started") 
         return True
