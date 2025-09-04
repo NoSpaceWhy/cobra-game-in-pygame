@@ -2,7 +2,6 @@ import pygame
 import random
 pygame.init()
 
-
 # Set up display
 screen_width = 800
 screen_hight = 600
