@@ -12,7 +12,7 @@ clock = pygame.time.Clock()
 
 # game states
 game_over_state = False
-
+main_menu_state = True
 # font
 font = pygame.font.SysFont(None, 55)
 
@@ -129,6 +129,46 @@ def game_over():
             apple_pointer(300,400)
             pygame.display.flip()
 
+
+def main_menu():
+    text = font.render("Main Menu", True, (255, 255, 255))
+    text_rect = text.get_rect(center=(screen_width/2, screen_hight/2))
+    
+    info_text = font.render("Press any key to start", True, (255, 255, 255))
+    info_text_rect = info_text.get_rect(center=(screen_width/2, screen_hight/2 + 520))
+    
+    info2_text = font.render("Use arrow keys to move", True, (255, 255, 255))
+    info2_text_rect = info2_text.get_rect(center=(screen_width/2, screen_hight/2 + 100))
+    
+    info3_text = font.render("Eat the red squares to grow", True, (255, 255, 255))
+    info3_text_rect = info3_text.get_rect(center=(screen_width/2, screen_hight/2 + 150))
+    
+    info4_text = font.render("Don't hit the walls", True, (255, 255, 255))
+    info4_text_rect = info4_text.get_rect(center=(screen_width/2, screen_hight/2 + 200))
+    
+    info5_text = font.render("Good luck!", True, (255, 255, 255))
+    info5_text_rect = info5_text.get_rect(center=(screen_width/2, screen_hight/2 + 250))
+    
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                exit()
+            if event.type == pygame.KEYDOWN:
+                global main_menu_state
+                main_menu_state = False
+                return
+        screen.fill((0, 0, 0))
+        screen.blit(text, text_rect)
+        
+        screen.blit(info_text, info_text_rect)
+        screen.blit(info2_text, info2_text_rect)
+        screen.blit(info3_text, info3_text_rect)
+        screen.blit(info4_text, info4_text_rect)
+        screen.blit(info5_text, info5_text_rect)
+        
+        pygame.display.flip()
+
 def game():
     apple()
     player_func()
@@ -145,6 +185,8 @@ def main():
         screen.fill((0, 0, 0))
         if game_over_state:
             game_over()
+        elif main_menu_state:
+            main_menu()
         else:
             game()
         
