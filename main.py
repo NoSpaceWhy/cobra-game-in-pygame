@@ -101,6 +101,7 @@ def apple_pointer(x_cords,y_cords):
 
 # game states
 def game_over():
+    global apple_counter
     global game_over_state
     if game_over_state:
         game_over_text = font.render("Game Over", True, (255, 0, 0))
