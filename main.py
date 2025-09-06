@@ -131,23 +131,23 @@ def game_over():
 
 
 def main_menu():
-    text = font.render("Main Menu", True, (255, 255, 255))
-    text_rect = text.get_rect(center=(screen_width/2, screen_hight/2))
+    text = font.render("Main Menu", True, (0, 255, 255))
+    text_rect = text.get_rect(topleft=( 270, 50))
     
-    info_text = font.render("Press any key to start", True, (255, 255, 255))
-    info_text_rect = info_text.get_rect(center=(screen_width/2, screen_hight/2 + 520))
+    info_text = font.render("Press any key to start", True, (113, 216, 17))
+    info_text_rect = info_text.get_rect(topleft=( 270, 350))
     
     info2_text = font.render("Use arrow keys to move", True, (255, 255, 255))
-    info2_text_rect = info2_text.get_rect(center=(screen_width/2, screen_hight/2 + 100))
+    info2_text_rect = info2_text.get_rect(topleft=( 270, 100))
     
     info3_text = font.render("Eat the red squares to grow", True, (255, 255, 255))
-    info3_text_rect = info3_text.get_rect(center=(screen_width/2, screen_hight/2 + 150))
+    info3_text_rect = info3_text.get_rect(topleft=( 270, 150))
     
     info4_text = font.render("Don't hit the walls", True, (255, 255, 255))
-    info4_text_rect = info4_text.get_rect(center=(screen_width/2, screen_hight/2 + 200))
+    info4_text_rect = info4_text.get_rect(topleft=( 270, 200))
     
     info5_text = font.render("Good luck!", True, (255, 255, 255))
-    info5_text_rect = info5_text.get_rect(center=(screen_width/2, screen_hight/2 + 250))
+    info5_text_rect = info5_text.get_rect(topleft=( 270, 250))
     
     while True:
         for event in pygame.event.get():
